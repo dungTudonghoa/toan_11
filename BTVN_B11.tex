@@ -1,0 +1,263 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=16mm,bottom=18mm,left=16mm,right=16mm,headheight=0pt,headsep=0mm,footskip=10mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \usepackage{mathptmx}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{Tinos}{\setmainfont{Tinos}}{\setmainfont{TeX Gyre Termes}}}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor,tikz,graphicx,array,tabularx,enumitem,fancyhdr,lastpage,needspace}
+
+% Phong cach theo BTVN_B8_1.tex; noi dung theo de TDM11X34 (24 cau).
+% Giu nguyen thu tu cau, phuong an va ky hieu toan hoc tu PDF goc.
+% Khong chen khoang trong danh cho loi giai.
+\definecolor{questionpurple}{RGB}{137,38,143}
+\definecolor{answerblue}{RGB}{35,45,140}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.08}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Toán 11 -- Hình học không gian}
+\fancyfoot[R]{\small Trang \thepage/\pageref{LastPage} -- Đề test số 11}
+\renewcommand{\footrulewidth}{.4pt}
+
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textcolor{questionpurple}{\bfseries Câu \arabic*.},
+ leftmargin=0pt,itemindent=16mm,labelwidth=14mm,labelsep=2mm,align=left,
+ itemsep=0pt,topsep=0pt,parsep=0pt,partopsep=0pt}
+\newcommand{\answerlabel}[1]{\tikz[baseline=(choice.base)]\node[
+ draw=black!65,text=answerblue,circle,inner sep=0pt,minimum size=4.8mm,
+ line width=.4pt,font=\normalsize] (choice) {#1};}
+\newcommand{\fourchoices}[4]{\par\begingroup\small
+ \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.22}
+ \begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+ \answerlabel{A}~#1 & \answerlabel{B}~#2 &
+ \answerlabel{C}~#3 & \answerlabel{D}~#4
+ \end{tabularx}\endgroup}
+\newcommand{\twochoices}[4]{\par\begingroup\small
+ \setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.25}
+ \begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+ \answerlabel{A}~#1 & \answerlabel{B}~#2\\
+ \answerlabel{C}~#3 & \answerlabel{D}~#4
+ \end{tabularx}\endgroup}
+\newcommand{\onechoices}[4]{\par\begingroup\small
+ \setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.15}
+ \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{}}
+ \answerlabel{A}~#1\\
+ \answerlabel{B}~#2\\
+ \answerlabel{C}~#3\\
+ \answerlabel{D}~#4
+ \end{tabularx}\endgroup}
+\newcommand{\tdm}[1]{{\small\textcolor{answerblue}{[#1]}}}
+\newcommand{\qitem}[1]{\Needspace{4\baselineskip}\item \tdm{#1}}
+
+\begin{document}
+\noindent
+\begin{minipage}[t]{.35\textwidth}
+  \centering
+  {\bfseries CHUYÊN ĐỀ -- TOÁN -- 11\par}
+  \vspace{2pt}\rule{.72\linewidth}{.4pt}\par\vspace{3pt}
+  HÌNH HỌC KHÔNG GIAN\par\vspace{4pt}
+  {\itshape ĐỀ TEST SỐ 11\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.62\textwidth}
+  \centering
+  {\bfseries HAI MẶT PHẲNG SONG SONG\par}
+  \vspace{5pt}
+  {\small\bfseries ĐỀ TỰ LUYỆN TDM11X34\par
+  24 CÂU TRẮC NGHIỆM -- 80 PHÚT\par}
+\end{minipage}
+\vspace{4mm}
+\noindent
+\begin{minipage}[t]{.72\textwidth}
+  \textbf{Họ, tên học sinh:}\dotfill\par
+  \vspace{3pt}
+  \textbf{Lớp:}\dotfill
+\end{minipage}\hfill
+\begin{minipage}[t]{.25\textwidth}
+  \raggedleft\setlength{\fboxsep}{4pt}
+  \fbox{\textbf{Đề test số: 11}}
+\end{minipage}
+
+\vspace{3mm}
+\textbf{PHẦN A. CÁC BÀI TẬP NỀN TẢNG VÀ VẬN DỤNG TRỌNG ĐIỂM (24 CÂU).}
+\begin{questions}
+\qitem{TDM21} Cho hai mặt phẳng $(\alpha)$ và $(\beta)$ song song với nhau. Đáp án \textbf{đúng} là:
+\onechoices
+  {Mọi cặp đường thẳng lần lượt nằm trên $(\alpha)$ và $(\beta)$ đều song song với nhau.}
+  {Mọi cặp đường thẳng lần lượt nằm trên $(\alpha)$ và $(\beta)$ đều chéo nhau.}
+  {Mọi đường thẳng nằm trên $(\alpha)$ đều song song với $(\beta)$.}
+  {Mọi cặp đường thẳng lần lượt nằm trên $(\alpha)$ và $(\beta)$ đều cắt nhau.}
+
+\qitem{TDM21} Trong các mệnh đề sau, mệnh đề \textbf{sai} là:
+\onechoices
+  {Hai mặt phẳng phân biệt cùng song song với một mặt phẳng thì song song với nhau.}
+  {Nếu một mặt phẳng cắt một trong hai mặt phẳng song song thì nó cũng cắt mặt phẳng còn lại.}
+  {Nếu một đường thẳng song song với một trong hai mặt phẳng song song thì nó cũng song song với mặt phẳng còn lại.}
+  {Nếu một đường thẳng cắt một trong hai mặt phẳng song song thì nó cũng cắt mặt phẳng còn lại.}
+
+\qitem{TDM21} Cho hai hình bình hành $ABCD$ và $ABEF$ nằm trong hai mặt phẳng phân biệt. Đáp án nào dưới đây \textbf{đúng}?
+\fourchoices
+  {$BC\parallel(DEF)$.}
+  {$AD\parallel(CEF)$.}
+  {$(ABD)\parallel(CEF)$.}
+  {$(ADF)\parallel(BCE)$.}
+
+\qitem{TDM21} Cho hai mặt phẳng $(\alpha)$ và $(\beta)$ song song với nhau. Đáp án \textbf{sai} là
+\onechoices
+  {Qua một điểm cho trước không thuộc $(\alpha)$, có một và chỉ một mặt phẳng song song với $(\alpha)$.}
+  {Một mặt phẳng cắt hai mặt phẳng song song theo giao tuyến song song với nhau.}
+  {Qua đường thẳng $d$ song song với mặt phẳng $(\alpha)$ có một và chỉ một mặt phẳng $(\beta)$ song song với $(\alpha)$.}
+  {Hai mặt phẳng song song chắn trên hai cát tuyến bất kì những đoạn thẳng bằng nhau.}
+
+\qitem{TDM21} Hình lăng trụ có
+\twochoices
+  {các cạnh bên song song và bằng nhau.}
+  {tất cả các mặt là hình bình hành.}
+  {tất cả các cạnh song song và bằng nhau.}
+  {các mặt bên song song với nhau.}
+
+\qitem{TDM21} Cho hình lăng trụ tam giác $ABC.A'B'C'$. Đáp án \textbf{sai} là
+\onechoices
+  {Đường thẳng $AB$ song song với mặt phẳng $(A'B'C')$.}
+  {Hai mặt phẳng $(ABC)$ và $(A'B'C')$ song song với nhau.}
+  {Đường thẳng $AA'$ song song với mặt phẳng $(BCC'B')$.}
+  {Hai đường thẳng $AB$ và $CC'$ đồng phẳng.}
+
+\qitem{TDM21} Cho hình lăng trụ tứ giác $ABCD.A'B'C'D'$. Đáp án \textbf{sai} là
+\onechoices
+  {Hai mặt phẳng $(ABB'A')$ và $(CDD'C')$ song song với nhau.}
+  {Hai mặt phẳng $(ABCD)$ và $(A'B'C'D')$ song song với nhau.}
+  {Đường thẳng $AA'$ song song với mặt phẳng $(BDD'B')$.}
+  {Đường thẳng $AA'$ song song với mặt phẳng $(CDD'C')$.}
+
+\qitem{TDM21} Cho hai mặt phẳng $(\alpha)$ và $(\beta)$ song song với nhau. Đáp án \textbf{sai} là
+\onechoices
+  {Một mặt phẳng $(\gamma)$ lần lượt cắt $(\alpha)$ và $(\beta)$ tại hai giao tuyến thì hai giao tuyến này song song với nhau.}
+  {Một đường thẳng nếu cắt $(\alpha)$ thì cũng cắt $(\beta)$.}
+  {Một đường thẳng nếu song song với $(\alpha)$ thì cũng song song với $(\beta)$.}
+  {Hai mặt phẳng $(\alpha)$ và $(\beta)$ chắn trên hai cát tuyến song song những đoạn thẳng bằng nhau.}
+
+\qitem{TDM21} Mệnh đề \textbf{sai} là
+\onechoices
+  {Nếu hai mặt phẳng có một điểm chung thì chúng có vô số điểm chung khác nữa.}
+  {Nếu hai mặt phẳng phân biệt cùng song song với một mặt phẳng thì chúng song song với nhau.}
+  {Nếu một đường thẳng cắt một trong hai mặt phẳng song song thì sẽ cắt mặt phẳng còn lại.}
+  {Nếu hai đường thẳng cùng song song với một mặt phẳng thì chúng song song với nhau.}
+
+\qitem{TDM21} Mệnh đề \textbf{đúng} là
+\onechoices
+  {Nếu hai mặt phẳng phân biệt cùng song song với một đường thẳng thì chúng song song với nhau.}
+  {Nếu hai mặt phẳng $(\alpha)$ và $(\beta)$ song song với nhau thì mọi đường thẳng nằm trong $(\alpha)$ đều song song với $(\beta)$.}
+  {Nếu hai mặt phẳng $(\alpha)$ và $(\beta)$ song song với nhau thì mọi đường thẳng nằm trong $(\alpha)$ đều song song với mọi đường thẳng nằm trong $(\beta)$.}
+  {Qua một điểm nằm ngoài mặt phẳng $(\alpha)$ có một và chỉ một đường thẳng song song với $(\alpha)$.}
+
+\qitem{TDM21} Hình lăng trụ có
+\twochoices
+  {các cạnh đáy song song và bằng nhau.}
+  {tất cả các mặt là tam giác.}
+  {các mặt bên là các hình bình hành.}
+  {đáy là các hình bình hành.}
+
+\qitem{TDM21} Hình lăng trụ có các cạnh đáy
+\twochoices
+  {song song với đáy đối diện.}
+  {song song với các cạnh bên.}
+  {bằng nhau.}
+  {song song với các mặt bên.}
+
+\qitem{TDM21} Hình hộp là hình lăng trụ có đáy là
+\twochoices
+  {tam giác.}
+  {ngũ giác.}
+  {tứ giác không phải hình thang.}
+  {hình bình hành.}
+
+\qitem{TDM21} Hình hộp có tất cả
+\fourchoices
+  {12 cạnh.}
+  {12 đỉnh.}
+  {8 mặt.}
+  {6 đỉnh.}
+
+\qitem{TDM21} Hình hộp có
+\twochoices
+  {6 mặt là 6 tam giác.}
+  {6 mặt là 6 hình bình hành.}
+  {tất cả 8 mặt là 8 hình bình hành.}
+  {tất cả 4 mặt là 4 tam giác.}
+
+\qitem{TDM21} Hỏi cặp nào dưới đây không phải cặp cạnh đối diện của hình hộp $ABCD.A'B'C'D'$?
+\fourchoices
+  {$AD, B'C'$.}
+  {$A'D', BC$.}
+  {$A'B', DC$.}
+  {$AB, CD$.}
+
+\qitem{TDM32} Cho hình hộp $ABCD.A'B'C'D'$. Một mặt phẳng $(\alpha)$ cắt 4 cạnh bên tại 4 điểm nằm trong các đoạn thẳng $AA',BB',CC',DD'$ lần lượt là $M,N,P,Q$. Đáp án \textbf{sai} là
+\onechoices
+  {$MNPQ$ là hình bình hành.}
+  {$\dfrac{AM}{AA'}+\dfrac{CP}{CC'}=\dfrac{BN}{BB'}+\dfrac{DQ}{DD'}$.}
+  {$AM+BN=CP+DQ$.}
+  {$AM+CP=BN+DQ$.}
+
+\qitem{TDM42} Cho hình hộp $ABCD.A'B'C'D'$ có các cạnh đều bằng $6$. Một mặt phẳng $(\alpha)$ cắt 4 cạnh bên tại 4 điểm nằm trong các đoạn thẳng $AA',BB',CC',DD'$ lần lượt là $M,N,P,Q$. Biết rằng $AM=2$, $BN=3$, $CP=4$. Độ dài đoạn thẳng $DQ$ bằng
+\fourchoices
+  {$3$.}
+  {$4$.}
+  {$1$.}
+  {$5$.}
+
+\qitem{TDM42} Cho hình hộp $ABCD.A'B'C'D'$ có các cạnh đều bằng $6$. Một mặt phẳng $(\alpha)$ cắt 4 cạnh bên tại 4 điểm nằm trong các đoạn thẳng $AA',BB',CC',DD'$ lần lượt là $M,N,P,Q$. Biết rằng $AM=2$, $BN+C'P=4$. Độ dài đoạn thẳng $DQ$ bằng
+\fourchoices
+  {$4$.}
+  {$1$.}
+  {$5$.}
+  {$3$.}
+
+\qitem{TDM42} Cho hình hộp $ABCD.A'B'C'D'$. Gọi $G$ là trọng tâm của tam giác $A'BD$. Biết rằng $AG=3$. Độ dài đường chéo $AC'$ bằng
+\fourchoices
+  {$6$.}
+  {$9$.}
+  {$12$.}
+  {$10$.}
+
+\qitem{TDM41} Cho hình hộp $ABCD.A'B'C'D'$. Gọi $M$ là trung điểm của $A'B'$ và $N$ là trung điểm của $CD$. Biết rằng $AM+AN=12$. Gọi $P$ là giao điểm của mặt phẳng $(AMN)$ với đường thẳng $CC'$. Chu vi của tứ giác $AMPN$ bằng
+\fourchoices
+  {$18$.}
+  {$24$.}
+  {$36$.}
+  {$28$.}
+
+\qitem{TDM41} Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$ là điểm nằm trên cạnh $AB$ sao cho $MB=2MA$, $N$ là điểm nằm trên cạnh $A'B'$ sao cho $NA'=2NB'$, $P$ là điểm nằm trên cạnh $AC$ sao cho $PA=3PC$. Gọi $Q$ là giao điểm của đường thẳng $CC'$ và mặt phẳng $(MNP)$. Tỉ lệ $\dfrac{CQ}{C'Q}$ bằng
+\fourchoices
+  {$\dfrac13$.}
+  {$\dfrac12$.}
+  {$\dfrac23$.}
+  {$\dfrac25$.}
+
+\qitem{TDM41} Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$ là điểm nằm trên cạnh $AB$ sao cho $MB=3MA$, $N$ là điểm nằm trên cạnh $A'B'$ sao cho $NA'=3NB'$, $P$ là trung điểm của cạnh $A'C'$. Gọi $Q$ là giao điểm của $AC$ với mặt phẳng $(MNP)$. Tỉ số $\dfrac{QC}{QA}$ bằng
+\fourchoices
+  {$4$.}
+  {$6$.}
+  {$\dfrac72$.}
+  {$5$.}
+
+\qitem{TDM42} Cho hình lăng trụ tam giác $ABC.A'B'C'$ có cạnh bên bằng $10$ và đáy là tam giác đều cạnh bằng $6$. Gọi $M$ là điểm nằm bên trong cạnh $AB'$. Thiết diện của hình lăng trụ $ABC.A'B'C'$ cắt bởi mặt phẳng $(CC'M)$ là một đa giác có chu vi bằng $(20+4\sqrt{7})$. Biết tỉ số $\dfrac{MA}{MB'}>1$. Tỉ số $\dfrac{MA}{MB'}$ bằng
+\fourchoices
+  {$3$.}
+  {$2$.}
+  {$\dfrac32$.}
+  {$4$.}
+
+\end{questions}
+\vspace{2mm}
+\begin{center}\textbf{---------- HẾT ----------}\end{center}
+\end{document}
