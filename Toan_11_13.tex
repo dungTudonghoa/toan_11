@@ -1,0 +1,228 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=15mm,bottom=16mm,left=16mm,right=16mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{amsmath,amssymb,mathtools,xcolor,enumitem,multicol,fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\definecolor{questionpurple}{RGB}{137,38,143}
+\definecolor{answerblue}{RGB}{35,45,140}
+\definecolor{lightblue}{RGB}{238,245,255}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.4pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\setlist[enumerate]{leftmargin=7mm,itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[itemize]{leftmargin=6mm,itemsep=1pt,topsep=2pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Chuyên đề IV -- Toán 11}
+\fancyfoot[R]{\small Trang \thepage/\pageref{LastPage} -- Bài 13}
+\renewcommand{\footrulewidth}{.4pt}
+\newtcolorbox{theorybox}{colback=lightblue,colframe=answerblue!60,boxrule=.5pt,
+arc=1mm,left=2.5mm,right=2.5mm,top=1mm,bottom=1mm,before skip=2pt,after skip=3pt}
+\newcommand{\sectitle}[2]{\par\vspace{4pt}\noindent{\large\bfseries\textcolor{questionpurple}{#1.\ #2}}\par\vspace{2pt}}
+\newcommand{\exampletitle}[2]{\par\vspace{3pt}\noindent{\bfseries\textcolor{answerblue}{Ví dụ #1.}} #2\par\vspace{1pt}}
+\newcommand{\propertytitle}[1]{\par\vspace{2pt}\noindent\textbf{\textcolor{answerblue}{#1}}\enspace}
+\newcommand{\limx}[2]{\displaystyle\lim_{x\to #1} #2}
+\raggedbottom
+\begin{document}
+\noindent
+\begin{minipage}[t]{.35\linewidth}
+\centering{\bfseries CHUYÊN ĐỀ IV -- TOÁN -- 11\par}
+\vspace{2pt}\rule{.73\linewidth}{.4pt}\par\vspace{3pt}
+CHỦ ĐỀ 04\par\vspace{3pt}{\itshape TÀI LIỆU HỌC TẬP -- BÀI 13\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.62\linewidth}
+\centering{\bfseries GIỚI HẠN VÀ LIÊN TỤC\par}
+\vspace{4pt}{\small\bfseries VẤN ĐỀ 11X42 + 11X43\par
+GIỚI HẠN CỦA HÀM SỐ -- HÀM SỐ LIÊN TỤC\par}
+\end{minipage}
+\vspace{3mm}
+\noindent\textbf{Họ và tên:}\dotfill\hfill\textbf{Lớp:}\enspace\dotfill
+\vspace{1mm}
+\begin{theorybox}
+\textbf{Kiến thức trọng tâm:} Giới hạn hữu hạn, giới hạn một phía, giới hạn vô cực, giới hạn tại vô cực; điều kiện liên tục của hàm số tại một điểm, trên một khoảng; định lí nghiệm của phương trình.
+\end{theorybox}
+
+\sectitle{A}{GIỚI HẠN CỦA HÀM SỐ (VẤN ĐỀ 11X42)}
+\sectitle{1}{Giới hạn hữu hạn của hàm số tại một điểm}
+Cho hàm số $f$ xác định trên khoảng $K$ chứa $x_0$ (có thể không xác định tại $x_0$).
+Ta nói $\lim_{x\to x_0}f(x)=L$ nếu với mọi dãy $x_n\in K\setminus\{x_0\}$, $x_n\to x_0$ thì $f(x_n)\to L$.
+\begin{theorybox}
+\[
+\boxed{\lim_{x\to x_0}c=c,\qquad \lim_{x\to x_0}x^k=x_0^k\quad(k\in\mathbb N^*).}
+\]
+\end{theorybox}
+\exampletitle{01 [TDM21]}{Cho $f(x)=\dfrac{x^2-1}{x-1}$ với $x\ne1$. Chứng minh $\lim_{x\to1}f(x)=2$.}
+
+\sectitle{2}{Các phép toán trên giới hạn hữu hạn}
+Nếu $\lim_{x\to x_0}f(x)=L$ và $\lim_{x\to x_0}g(x)=M$, ta có:
+\begin{theorybox}
+\[
+\begin{aligned}
+\lim_{x\to x_0}[f(x)\pm g(x)]&=L\pm M, &
+\lim_{x\to x_0}[f(x)g(x)]&=LM,\\
+\lim_{x\to x_0}\frac{f(x)}{g(x)}&=\frac{L}{M}\quad(M\ne0).
+\end{aligned}
+\]
+Nếu $f(x)\ge0$ gần $x_0$ và $\lim_{x\to x_0}f(x)=L$, thì $L\ge0$ và
+$\lim_{x\to x_0}\sqrt{f(x)}=\sqrt L$.
+\end{theorybox}
+\exampletitle{01 [TDM31]}{Tính các giới hạn sau:}
+\begin{enumerate}
+\item $A=\displaystyle\lim_{x\to2}(x^2-x+1)$.
+\item $B=\displaystyle\lim_{x\to1}\frac{x^3-1}{x-1}$.
+\item Biết $\displaystyle\lim_{x\to-1}[2f(x)+g(x)]=5$ và
+$\displaystyle\lim_{x\to-1}[4f(x)-g(x)]=1$.
+Tính $\displaystyle\lim_{x\to-1}[1-f(x)]$.
+\end{enumerate}
+\exampletitle{02 [TDM31]}{Tính:}
+\begin{enumerate}
+\item $\displaystyle A=\lim_{x\to2}\frac{x^2-3x+2}{x-2}$.
+\item $\displaystyle B=\lim_{x\to1}\frac{\sqrt{x+3}-2}{x-1}$.
+\end{enumerate}
+
+\sectitle{3}{Giới hạn hữu hạn một phía}
+\begin{theorybox}
+$\lim_{x\to x_0^-}f(x)=L$ là giới hạn bên trái ($x<x_0$); $\lim_{x\to x_0^+}f(x)=L$ là giới hạn bên phải ($x>x_0$).
+\[
+\boxed{\lim_{x\to x_0}f(x)=L\iff
+\lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x)=L.}
+\]
+Quy tắc giới hạn hữu hạn cũng áp dụng cho từng giới hạn một phía.
+\end{theorybox}
+\exampletitle{01 [TDM21]}{Cho $f(x)=\begin{cases}x+1,&x\ge2,\\3-x,&x<2.\end{cases}$ Hãy kết luận về $\displaystyle\lim_{x\to2}f(x)$.}
+\exampletitle{02 [TDM21]}{Cho $f(x)=\begin{cases}x+m,&x\le1,\\ \dfrac{x^3+7x-8}{x-1},&x>1.\end{cases}$
+Tìm $m$ để $\displaystyle\lim_{x\to1}f(x)$ tồn tại.}
+
+\sectitle{4}{Giới hạn vô cực (một phía) tại một điểm}
+Ta viết $\lim_{x\to x_0^+}f(x)=+\infty$ khi $f(x)$ tăng không bị chặn khi $x$ tiến tới $x_0$ từ bên phải. Tương tự với $-\infty$ và giới hạn bên trái.
+\begin{theorybox}
+Nếu $f(x)\to L\ne0$ và $g(x)\to0$ khi $x\to x_0$ (một phía), dấu của $f(x)/g(x)$ phụ thuộc vào dấu của $L$ và dấu của $g(x)$ gần $x_0$:
+\[
+\begin{array}{c|cc}
+&g(x)\to0^+&g(x)\to0^-\\ \hline
+L>0&+\infty&-\infty\\
+L<0&-\infty&+\infty
+\end{array}
+\]
+\end{theorybox}
+\exampletitle{01 [TDM21]}{Tính:}
+\begin{enumerate}
+\item $\displaystyle A=\lim_{x\to1^+}\frac{x+2}{x-1}$, \quad
+$B=\displaystyle\lim_{x\to1^-}\frac{x+2}{x-1}$.
+\item $\displaystyle C=\lim_{x\to(-1)^+}\frac{x-3}{x+1}$, \quad
+$D=\displaystyle\lim_{x\to(-1)^-}\frac{x-3}{x+1}$.
+\item $\displaystyle E=\lim_{x\to2}\frac{3}{|x-2|}$.
+\end{enumerate}
+
+\sectitle{5}{Giới hạn hữu hạn của hàm số tại vô cực}
+\begin{theorybox}
+$\lim_{x\to+\infty}f(x)=L$ nếu $f(x_n)\to L$ với mọi dãy $x_n\to+\infty$ thuộc tập xác định. Tương tự tại $-\infty$.
+\[
+\boxed{\lim_{x\to\pm\infty}c=c,\qquad
+\lim_{x\to\pm\infty}\frac{c}{x^k}=0\quad(k\ge1).}
+\]
+Các quy tắc về giới hạn hữu hạn vẫn áp dụng.
+\end{theorybox}
+\exampletitle{01 [TDM21]}{Tính:}
+\begin{enumerate}
+\item $\displaystyle A=\lim_{x\to+\infty}\frac{x^2+x+1}{x+3}$.
+\item $\displaystyle B=\lim_{x\to-\infty}\frac{x^2+x+1}{x+3}$.
+\end{enumerate}
+
+\sectitle{6}{Giới hạn vô cực của hàm số tại vô cực}
+\begin{theorybox}
+Với $k\in\mathbb N^*$:
+\[
+\lim_{x\to+\infty}x^k=+\infty,\qquad
+\lim_{x\to-\infty}x^k=
+\begin{cases}+\infty,&k\text{ chẵn},\\-\infty,&k\text{ lẻ}.\end{cases}
+\]
+Nếu $f(x)\to L\ne0$, $g(x)\to\pm\infty$ thì $f(x)/g(x)\to0$.
+\textbf{Lưu ý:} Các dạng $\infty-\infty$, $0\cdot\infty$, $\infty/\infty$ không thể tính trực tiếp bằng quy tắc giới hạn hữu hạn.
+\end{theorybox}
+\exampletitle{01 [TDM21]}{Tính:}
+\begin{enumerate}
+\item $\displaystyle A=\lim_{x\to+\infty}(x^3-2x+1)$.
+\item $\displaystyle B=\lim_{x\to-\infty}(x^5-2x+2)$.
+\end{enumerate}
+\exampletitle{02 [TDM21]}{Tính:}
+\begin{enumerate}
+\item $\displaystyle A=\lim_{x\to+\infty}\frac{x^2+x}{x+1}$.
+\item $\displaystyle B=\lim_{x\to-\infty}\frac{x^2+3}{x-1}$.
+\item $\displaystyle C=\lim_{x\to-\infty}\frac{x^3+x-1}{x+2}$.
+\item $\displaystyle D=\lim_{x\to-\infty}\bigl(\sqrt{x^2+1}-x\bigr)$.
+\item $\displaystyle E=\lim_{x\to-\infty}\bigl(\sqrt{x^2+1}+x\bigr)$.
+\end{enumerate}
+
+\sectitle{B}{HÀM SỐ LIÊN TỤC (VẤN ĐỀ 11X43)}
+\sectitle{1}{Hàm số liên tục tại một điểm}
+\begin{theorybox}
+Cho $f$ xác định trên khoảng $(a,b)$ và $x_0\in(a,b)$. Hàm số \textbf{liên tục tại $x_0$} nếu:
+\[
+\boxed{\lim_{x\to x_0}f(x)=f(x_0).}
+\]
+Nếu không thỏa điều kiện, $f$ \textbf{gián đoạn} tại $x_0$.
+Để xét tính liên tục, kiểm tra: (i) $f(x_0)$ xác định; (ii) giới hạn $\lim_{x\to x_0}f(x)$ tồn tại; (iii) giới hạn bằng $f(x_0)$.
+\end{theorybox}
+\exampletitle{01 [TDM21]}{Xét tính liên tục tại điểm chỉ ra:}
+\begin{enumerate}
+\item $f(x)=\begin{cases}x^2+1,&x\le1,\\ x+2,&x>1,\end{cases}$ tại $x_0=1$.
+\item $g(x)=\begin{cases}x+3,&x>2,\\3,&x=2,\\1-x,&x<2,\end{cases}$ tại $x_0=2$.
+\end{enumerate}
+
+\sectitle{2}{Hàm số liên tục trên một khoảng}
+\begin{theorybox}
+$f$ liên tục trên $(a,b)$ nếu liên tục tại mọi $x\in(a,b)$.
+Hàm số liên tục trên $[a,b]$ nếu liên tục trên $(a,b)$ và
+\[
+\lim_{x\to a^+}f(x)=f(a),\qquad \lim_{x\to b^-}f(x)=f(b).
+\]
+Các khoảng/nửa khoảng vô hạn được định nghĩa tương tự. Đồ thị hàm số liên tục trên một khoảng được vẽ liền nét trong khoảng đó.
+\end{theorybox}
+
+\sectitle{3}{Tính liên tục của một số hàm sơ cấp}
+\begin{itemize}
+\item Hàm đa thức, $\sin x$ và $\cos x$ liên tục trên $\mathbb R$.
+\item Hàm phân thức hữu tỉ, $\tan x$, $\cot x$ liên tục trên từng khoảng xác định.
+\item Hàm căn bậc hai liên tục trên miền xác định (trong đó $\sqrt{x}$ liên tục trên $[0,+\infty)$).
+\end{itemize}
+\exampletitle{01 [TDM21]}{Cho $f(x)=\begin{cases}\dfrac{x^2-1}{x-1},&x\ne1,\\m,&x=1.\end{cases}$
+Tìm $m$ để $f$ liên tục trên $\mathbb R$.}
+
+\sectitle{4}{Một số tính chất cơ bản}
+\begin{theorybox}
+Nếu $f$ và $g$ liên tục tại $x_0$ thì $f\pm g$, $fg$ cũng liên tục tại $x_0$;
+$\dfrac fg$ liên tục tại $x_0$ nếu $g(x_0)\ne0$.
+\end{theorybox}
+\exampletitle{01 [TDM21]}{Cho $f(x)=\dfrac{x^2+3x+1}{x-1}$.}
+\begin{enumerate}
+\item Xét tính liên tục của $f$ tại $x_0=2$.
+\item Xét tính liên tục của $f$ trên tập xác định.
+\end{enumerate}
+
+\sectitle{5}{Ứng dụng: chứng minh phương trình có nghiệm}
+\begin{theorybox}
+\textbf{Định lí giá trị trung gian (trường hợp đổi dấu).}
+Nếu $f$ liên tục trên đoạn $[a,b]$ và $f(a)f(b)<0$ thì tồn tại $c\in(a,b)$ sao cho $f(c)=0$. Do đó phương trình $f(x)=0$ có ít nhất một nghiệm trong $(a,b)$.
+\end{theorybox}
+\exampletitle{01 [TDM21]}{Chứng minh:}
+\begin{enumerate}
+\item Phương trình $x^3-x+2=0$ có nghiệm thuộc khoảng $(-2;0)$.
+\item Phương trình $\cos x=\dfrac{x}{2}$ có nghiệm thuộc khoảng $(-\pi;\pi)$.
+\end{enumerate}
+
+\vspace{2pt}
+\begin{tcolorbox}[colback=white,colframe=black!35,boxrule=.4pt,arc=0mm,
+left=2mm,right=2mm,top=1mm,bottom=1mm]
+\footnotesize\textbf{Nguồn:} TƯ DUY MỞ, biên soạn Nguyễn Đăng Ái,
+\emph{Vấn đề 11X42: Giới hạn của hàm số} (trang 1--8) và
+\emph{Vấn đề 11X43: Hàm số liên tục} (trang 1--4),
+hai PDF người dùng cung cấp. Tài liệu được dàn trang lại, loại bỏ phần quảng cáo và ô trống lời giải.
+\end{tcolorbox}
+\end{document}
