@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=16mm,bottom=17mm,left=16mm,right=16mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor,tikz,graphicx,array,tabularx,enumitem,fancyhdr,lastpage}
+\usetikzlibrary{arrows.meta}
+% Mau bo cuc tham khao BTVN_B8.tex (BTVN_Toan_11_08.tex khong co trong repo).
+% Noi dung bien tap lai tu 2 de TDM11X42 (33 cau) va TDM11X43 (18 cau).
+\definecolor{questionpurple}{RGB}{137,38,143}
+\definecolor{answerblue}{RGB}{35,45,140}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.08}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Toán 11 -- Giới hạn và liên tục}
+\fancyfoot[R]{\small Trang \thepage/\pageref{LastPage} -- Đề test số 13}
+\renewcommand{\footrulewidth}{.4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textcolor{questionpurple}{\bfseries Câu \arabic*.},
+ leftmargin=0pt,itemindent=16mm,labelwidth=14mm,labelsep=2mm,align=left,
+ itemsep=2.2pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\newcommand{\answerlabel}[1]{\tikz[baseline=(choice.base)]\node[
+ draw=black!65,text=answerblue,circle,inner sep=0pt,minimum size=4.8mm,
+ line width=.4pt,font=\normalsize] (choice) {#1};}
+\newcommand{\fourchoices}[4]{\par\begingroup\small
+ \setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.23}
+ \begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+ \answerlabel{A}~#1 & \answerlabel{B}~#2 &
+ \answerlabel{C}~#3 & \answerlabel{D}~#4
+ \end{tabularx}\endgroup}
+\newcommand{\twochoices}[4]{\par\begingroup\small
+ \setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.22}
+ \begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+ \answerlabel{A}~#1 & \answerlabel{B}~#2\\
+ \answerlabel{C}~#3 & \answerlabel{D}~#4
+ \end{tabularx}\endgroup}
+\newcommand{\onechoices}[4]{\par\begingroup\small
+ \setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.18}
+ \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{}}
+ \answerlabel{A}~#1\\
+ \answerlabel{B}~#2\\
+ \answerlabel{C}~#3\\
+ \answerlabel{D}~#4
+ \end{tabularx}\endgroup}
+\newcommand{\tdm}[1]{{\small\textcolor{answerblue}{[#1]}}}
+\newcommand{\limit}[2]{\displaystyle\lim_{#1}#2}
+\begin{document}
+\noindent
+\begin{minipage}[t]{.35\textwidth}
+ \centering
+ {\bfseries CHUYÊN ĐỀ IV -- TOÁN -- 11\par}
+ \vspace{2pt}\rule{.72\linewidth}{.4pt}\par\vspace{3pt}
+ GIỚI HẠN VÀ LIÊN TỤC\par\vspace{4pt}
+ {\itshape ĐỀ TEST SỐ 13\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.62\textwidth}
+ \centering{\bfseries GIỚI HẠN CỦA HÀM SỐ\par
+ HÀM SỐ LIÊN TỤC\par}
+ \vspace{5pt}{\small\bfseries ĐỀ TỰ LUYỆN TDM11X42 + TDM11X43\par
+ 51 CÂU TRẮC NGHIỆM -- 150 PHÚT\par}
+\end{minipage}
+\vspace{4mm}
+\noindent
+\begin{minipage}[t]{.72\textwidth}
+ \textbf{Họ, tên học sinh:}\dotfill\par\vspace{3pt}
+ \textbf{Lớp:}\dotfill
+\end{minipage}\hfill
+\begin{minipage}[t]{.25\textwidth}
+ \raggedleft\setlength{\fboxsep}{4pt}\fbox{\textbf{Đề test số: 13}}
+\end{minipage}
+\vspace{3mm}
+
+{\bfseries\textcolor{questionpurple}{PHẦN I. GIỚI HẠN CỦA HÀM SỐ -- TDM11X42 (33 CÂU).}}
+\begin{questions}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to1}\left(\frac{x^2+1}{x-2}\right)$ bằng:
+ \fourchoices{$-2$.}{$2$.}{$1$.}{$+\infty$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to\frac{\pi}{2}}\left(\sin\frac{x}{2}\right)$ bằng:
+ \fourchoices{$1$.}{$\dfrac12$.}{$0$.}{$\dfrac{\sqrt2}{2}$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to-2}(x^2-3x)$ bằng:
+ \fourchoices{$-2$.}{$10$.}{$2$.}{$0$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to\frac{\pi}{6}}(\cot x)$ bằng:
+ \fourchoices{$\dfrac1{\sqrt3}$.}{$1$.}{$\sqrt3$.}{$+\infty$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to+\infty}(x^3-x+1)$ bằng:
+ \fourchoices{$+\infty$.}{$-\infty$.}{$1$.}{$-3$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to-\infty}(x^5-x^2+3x)$ bằng:
+ \fourchoices{$1$.}{$+\infty$.}{$-\infty$.}{$0$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to+\infty}\frac{2x+3}{x-1}$ bằng:
+ \fourchoices{$+\infty$.}{$0$.}{$-\infty$.}{$2$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to-\infty}\frac{3x^3+x}{2-x^3}$ bằng:
+ \fourchoices{$-\infty$.}{$-3$.}{$0$.}{$3$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to+\infty}\frac{x^2+2}{2x^3+x}$ bằng:
+ \fourchoices{$0$.}{$+\infty$.}{$1$.}{$-\infty$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to-\infty}\frac{x^3+2x}{x^2+1}$ bằng:
+ \fourchoices{$+\infty$.}{$-\infty$.}{$1$.}{$0$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to-\infty}\bigl(\sqrt{x^2+x}-x\bigr)$ bằng:
+ \fourchoices{$0$.}{$\dfrac12$.}{$-1$.}{$+\infty$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x^3+2}-\sqrt{x^2+x}\bigr)$ bằng:
+ \fourchoices{$+\infty$.}{$-\infty$.}{$0$.}{$-2$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to1^+}\frac{3x+2}{x-1}$ bằng:
+ \fourchoices{$-\infty$.}{$+\infty$.}{$3$.}{$0$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to(-2)^-}\frac{2x+1}{x+2}$ bằng:
+ \fourchoices{$0$.}{$-\infty$.}{$+\infty$.}{$2$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to1}\frac{5x-2}{|x-1|}$ bằng:
+ \fourchoices{$+\infty$.}{không tồn tại.}{$-\infty$.}{$5$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to1}\frac{x^2-3x+2}{x-1}$ bằng:
+ \fourchoices{$0$.}{$3$.}{$-\infty$.}{$-1$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to1}\frac{x^3-4x+3}{x^2-1}$ bằng:
+ \fourchoices{$2$.}{$-\dfrac12$.}{$+\infty$.}{$0$.}
+\item \tdm{TDM21} Giới hạn $\displaystyle\lim_{x\to2}\frac{3x+1}{x-2}$ bằng:
+ \fourchoices{không tồn tại.}{$-\infty$.}{$+\infty$.}{$3$.}
+\item \tdm{TDM21} Cho đồ thị hàm số $y=f(x)$ như hình vẽ bên dưới. Hãy tính giới hạn $\displaystyle\lim_{x\to6}f(x)$?
+ \begin{center}\vspace{-1mm}
+ \begin{tikzpicture}[x=0.60cm,y=0.48cm,>=Stealth]
+  \draw[->] (-2.8,0)--(9.1,0) node[right] {$x$};
+  \draw[->] (0,-3.2)--(0,5.2) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[densely dashed] (6,-3.1)--(6,5.0);
+  \node[below left] at (6,0) {$6$};
+  \draw[answerblue,very thick,smooth] plot coordinates {(-2.5,-2.4) (-1.0,-1.9) (0,-1.35) (1.8,-.35) (3.6,1.2) (4.8,3.4) (5.3,5.0)};
+  \draw[answerblue,very thick,smooth] plot coordinates {(6.7,5.0) (7.2,2.2) (7.8,.4) (8.7,-1.3)};
+  \node[right] at (7.5,2.7) {$f(x)$};
+ \end{tikzpicture}\vspace{-2mm}
+ \end{center}
+ \fourchoices{$1$.}{$+\infty$.}{không tồn tại.}{$-\infty$.}
+\item \tdm{TDM31} Cho hàm số $\displaystyle f(x)=\begin{cases}
+ x-1&\text{nếu }x>1,\\ 2&\text{nếu }x=1,\\3x+1&\text{nếu }x<1.
+ \end{cases}$ Giá trị $\displaystyle T=\lim_{x\to1^+}f(x)+\lim_{x\to1^-}f(x)$ bằng:
+ \fourchoices{$5$.}{$2$.}{$6$.}{$4$.}
+\item \tdm{TDM31} Cho hàm số $\displaystyle f(x)=\frac{|x-1|+x^2-1}{x-1}$.
+ Giá trị $\displaystyle T=\lim_{x\to1^+}f(x)$ bằng:
+ \fourchoices{$1$.}{$+\infty$.}{$3$.}{$0$.}
+\item \tdm{TDM31} Cho hàm số $\displaystyle f(x)=\frac{x^2-5x+6}{|x-2|}$.
+ Giá trị $\displaystyle T=\lim_{x\to2^-}f(x)$ bằng:
+ \fourchoices{$-1$.}{$-\infty$.}{$1$.}{$0$.}
+\item \tdm{TDM31} Cho hàm số $\displaystyle f(x)=\begin{cases}
+ x^2+x+m&\text{nếu }x\ge2,\\3x-n&\text{nếu }x<2.
+ \end{cases}$
+ Biết rằng $\displaystyle\lim_{x\to2}f(x)=3$. Giá trị $T=3m+4n$ bằng:
+ \fourchoices{$1$.}{$7$.}{$0$.}{$3$.}
+\item \tdm{TDM31} Cho biết $\displaystyle\lim_{x\to1}f(x)=2\lim_{x\to1}g(x)=6$.
+ Giá trị $\displaystyle\lim_{x\to1}[5f(x)-3g(x)]$ bằng:
+ \fourchoices{$1$.}{$7$.}{$0$.}{$3$.}
+\item \tdm{TDM31} Cho $\displaystyle\lim_{x\to1}f(x)=3,\ \lim_{x\to1}g(x)=1$.
+ Biết $\displaystyle\lim_{x\to1}[m f(x)+n g(x)]=12$.
+ Hỏi có tất cả bao nhiêu bộ số tự nhiên $(m;n)$ thỏa mãn bài toán?
+ \fourchoices{$1$.}{$7$.}{$0$.}{$3$.}
+\item \tdm{TDM41} Cho $\displaystyle\lim_{x\to1}f(x)=1,\ \lim_{x\to1}g(x)=4$.
+ Nếu $m$ là tham số thực thì giá trị nhỏ nhất của giới hạn
+ $\displaystyle\lim_{x\to1}[m^2 f(x)-2m\,g(x)]$ bằng bao nhiêu?
+ \fourchoices{$-1$.}{$4$.}{$-16$.}{$-4$.}
+\item \tdm{TDM41} Cho $\displaystyle f(x)=
+ \begin{cases}x^2+2x&\text{nếu }x<1,\\3x-1&\text{nếu }x\ge1.\end{cases}$
+ Hãy tính $\displaystyle\lim_{x\to1^+}3f(3-2x)+2\lim_{x\to1^-}f(3-2x)$?
+ \fourchoices{$7$.}{$8$.}{$5$.}{$6$.}
+\item \tdm{TDM31} Giới hạn $\displaystyle\lim_{x\to+\infty}
+ \bigl(\sqrt{x^3+x}-x\bigr)$ bằng:
+ \fourchoices{$+\infty$.}{$\dfrac12$.}{$-\infty$.}{$0$.}
+\item \tdm{TDM31} Giới hạn $\displaystyle\lim_{x\to+\infty}
+ \bigl(\sqrt{x^2+2x}-x\bigr)$ bằng:
+ \fourchoices{$0$.}{$+\infty$.}{$2$.}{$1$.}
+\item \tdm{TDM31} Giới hạn $\displaystyle\lim_{x\to-\infty}
+ \bigl(\sqrt{x^2-x}+x\bigr)$ bằng:
+ \fourchoices{$1$.}{$-\dfrac12$.}{$\dfrac12$.}{$+\infty$.}
+\item \tdm{TDM31} Giới hạn $\displaystyle\lim_{x\to+\infty}
+ \bigl(\sqrt[3]{x^3+x^2}-x\bigr)$ bằng:
+ \fourchoices{$\dfrac13$.}{$+\infty$.}{$1$.}{$-\infty$.}
+\item \tdm{TDM41} Cho biết $\displaystyle\lim_{x\to\pm\infty}
+ \frac{(a-2)x^4+(b+1)x^2+2019}
+ {(c-1)x^3+(2c-3)x^2+x+2020}=3$.
+ Giá trị $T=a+b+c$ bằng:
+ \fourchoices{$3$.}{$-2$.}{$-1$.}{$0$.}
+\item \tdm{TDM41} Cho biết $\displaystyle\lim_{x\to+\infty}
+ \bigl(\sqrt{x^2-ax+1}-\sqrt{bx^2-2x-2}\bigr)=1$.
+ Giá trị của biểu thức $T=2a+b$ tương ứng bằng:
+ \fourchoices{$3$.}{$2$.}{$1$.}{$5$.}
+\end{questions}
+
+\vspace{3pt}
+{\bfseries\textcolor{questionpurple}{PHẦN II. HÀM SỐ LIÊN TỤC -- TDM11X43 (18 CÂU).}}
+\begin{questions}
+\item \tdm{TDM21} Đáp án \textbf{đúng} là:
+ \twochoices
+ {Hàm số $f(x)=x^2+x$ liên tục trên $\mathbb R$.}
+ {Hàm số $y=\dfrac{1}{x-1}$ liên tục trên $\mathbb R$.}
+ {Hàm số $f(x)=\tan x$ liên tục trên $\mathbb R$.}
+ {Hàm số $y=\cot x$ liên tục trên tập xác định.}
+\item \tdm{TDM21} Đáp án \textbf{đúng} là:
+ \onechoices
+ {Hàm số $f(x)=\dfrac1{x-1}$ liên tục trên tập xác định của nó.}
+ {Hàm số $f(x)=\dfrac1{x-2}$ liên tục trên từng khoảng $(-\infty;2)$ và $(2;+\infty)$.}
+ {Hàm số $f(x)=\sqrt{x-1}$ liên tục trên $\mathbb R$.}
+ {Hàm số $f(x)=\dfrac{x-1}{x-1}$ là hàm hằng trên $\mathbb R$.}
+\item \tdm{TDM31} Cho hàm số $\displaystyle f(x)=\frac{\sqrt{x}-2}{x-4}$.
+ Trong các nhận xét sau:
+ \begin{enumerate}[label=\arabic*),leftmargin=6mm,itemsep=0pt,topsep=1pt]
+ \item Hàm số liên tục trên $\mathbb R$.
+ \item Hàm số gián đoạn tại $x=4$.
+ \item Hàm số liên tục trên nửa khoảng $[0;4)$.
+ \item Hàm số liên tục trên khoảng $(4;+\infty)$.
+ \end{enumerate}
+ Hỏi có tất cả bao nhiêu nhận xét đúng?
+ \fourchoices{$2$.}{$4$.}{$1$.}{$3$.}
+\item \tdm{TDM31} Cho hàm số $\displaystyle f(x)=
+ \begin{cases}
+ \dfrac{\sqrt{3x+1}-2}{x-1}&\text{nếu }x>1,\\
+ x+1&\text{nếu }x\le1.
+ \end{cases}$
+ Trong các nhận xét sau:
+ \begin{enumerate}[label=\arabic*),leftmargin=6mm,itemsep=0pt,topsep=1pt]
+ \item Hàm số liên tục trên nửa khoảng $(-\infty;1]$.
+ \item Hàm số gián đoạn tại $x=1$.
+ \item Hàm số liên tục trên nửa khoảng $[1;+\infty)$.
+ \item Có $\displaystyle\lim_{x\to1}f(x)=\dfrac34$.
+ \end{enumerate}
+ Hỏi có tất cả bao nhiêu nhận xét đúng?
+ \fourchoices{$0$.}{$1$.}{$2$.}{$3$.}
+\item \tdm{TDM31} Cho hàm số $\displaystyle f(x)=
+ \begin{cases}\dfrac{x^2-16}{x-4}&\text{nếu }x\ne4,\\
+ 8&\text{nếu }x=4.\end{cases}$
+ Hàm số $f(x)$
+ \twochoices
+ {liên tục tại $x=4$.}{gián đoạn tại $x=4$.}
+ {gián đoạn tại $x=1$.}{gián đoạn tại $x=0$.}
+\item \tdm{TDM31} Cho hàm số $\displaystyle f(x)=
+ \begin{cases}
+ \dfrac{x^2-3x+2}{x-1}&\text{nếu }x\ne1,\\
+ m&\text{nếu }x=1.
+ \end{cases}$
+ Để hàm số $f(x)$ liên tục trên toàn $\mathbb R$ thì giá trị của tham số thực $m$ bằng:
+ \fourchoices{$-1$.}{$0$.}{$-3$.}{$2$.}
+\item \tdm{TDM41} Cho hàm số $\displaystyle f(x)=
+ \begin{cases}
+ \dfrac{\sqrt{4x+1}-1}{mx^2-2(m-1)x}&\text{nếu }x\ne0,\\
+ 2m+1&\text{nếu }x=0.
+ \end{cases}$
+ Hãy tìm tất cả các giá trị thực của tham số $m$ để $f(x)$ liên tục tại $x=0$?
+ \fourchoices
+ {$\left\{0;\dfrac12\right\}$.}
+ {$\{0;2\}$.}
+ {$\left\{\dfrac12;1\right\}$.}
+ {$\left\{\pm\dfrac12\right\}$.}
+\item \tdm{TDM41} Cho hàm số $\displaystyle f(x)=
+ \begin{cases}
+ \dfrac{\sqrt{2x+1}-1}{x^2-2x+m+2n}&\text{nếu }x\ne0,\\
+ m-2&\text{nếu }x=0.
+ \end{cases}$
+ Gọi $S$ là tập chứa tất cả các giá trị thực của tham số $m$ để hàm số $f(x)$ liên tục tại $x=0$.
+ Tổng giá trị của tất cả các phần tử của tập $S$ bằng:
+ \fourchoices{$2$.}{$-\dfrac12$.}{$\dfrac72$.}{$3$.}
+\item \tdm{TDM41} Cho hàm số $\displaystyle f(x)=
+ \begin{cases}
+ \dfrac{\sqrt{x+2}-mx+n}{x-2}&\text{nếu }x>2,\\
+ x-1&\text{nếu }x\le2.
+ \end{cases}$
+ Biết rằng hàm số $f(x)$ liên tục trên toàn $\mathbb R$.
+ Giá trị của tham số thực $m$ bằng:
+ \fourchoices{$-\dfrac32$.}{$0$.}{$-\dfrac72$.}{$-\dfrac34$.}
+\item \tdm{TDM41} Cho hàm số $\displaystyle f(x)=
+ \begin{cases}
+ \dfrac{\sqrt{x^2-6x+8}-mx-n}{x^2-6x+5}
+ &\text{nếu }x<1\text{ hoặc }x>5,\\
+ x-2&\text{nếu }1\le x\le5.
+ \end{cases}$
+ Hỏi có tất cả bao nhiêu cặp số thực $(m;n)$ để hàm số $f(x)$ liên tục trên toàn $\mathbb R$?
+ \fourchoices{$0$.}{$1$.}{$2$.}{$3$.}
+\item \tdm{TDM31} Cho đồ thị hàm số $y=f(x)$ như hình vẽ. Hỏi nhận xét nào dưới đây \textbf{sai}?
+ \begin{center}\vspace{-1mm}
+ \begin{tikzpicture}[x=.60cm,y=.40cm,>=Stealth]
+ \draw[->] (-4.2,0)--(4.7,0) node[right] {$x$};
+ \draw[->] (0,-4.5)--(0,5.5) node[above] {$y$};
+ \draw[answerblue,very thick] (-3.3,-3.8)--(0,4);
+ \draw[answerblue,very thick] (0,-3)--(3.8,-3);
+ \draw[fill=white] (0,4) circle (2.2pt);\draw[fill=white] (0,-3) circle (2.2pt);
+ \node[below left] at (0,0) {$O$};
+ \node[above right] at (0,4) {$4$};
+ \node[left] at (0,-3) {$-3$};
+ \node[left] at (-2.1,2.4) {$f(x)$};
+ \node[below] at (2.8,-3) {$f(x)$};
+ \end{tikzpicture}\vspace{-2mm}\end{center}
+ \twochoices
+ {$\displaystyle\lim_{x\to0^-}f(x)=4$.}
+ {$\displaystyle\lim_{x\to0^+}f(x)=-3$.}
+ {$f(x)$ liên tục tại $x=0$.}
+ {$\displaystyle\lim_{x\to0}f(x)$ không tồn tại.}
+\item \tdm{TDM41} Cho đồ thị hàm số $y=f(x)$ như hình vẽ, biết rằng $f(1)=1$.
+ Xét hàm số $\displaystyle g(x)=
+ \begin{cases}f(x)&\text{nếu }x\le1,\\f(x)+m&\text{nếu }x>1.\end{cases}$
+ Để hàm số $g(x)$ liên tục trên $\mathbb R$ thì giá trị của tham số $m$ bằng:
+ \begin{center}\vspace{-1mm}
+ \begin{tikzpicture}[x=.58cm,y=.41cm,>=Stealth]
+ \draw[->] (-4.4,0)--(5.2,0) node[right] {$x$};
+ \draw[->] (0,-3.0)--(0,5.8) node[above] {$y$};
+ \draw[densely dashed] (1,-2.7)--(1,3.9);
+ \draw[answerblue,very thick,domain=-3.7:1,samples=45] plot(\x,{-0.5*(\x+1)^2+3});
+ \draw[answerblue,very thick] (1,-1)--(4.8,4.3);
+ \fill (1,1) circle (2pt);\draw[fill=white] (1,-1) circle (2pt);
+ \draw[densely dashed] (0,1)--(1,1);
+ \draw[densely dashed] (0,-1)--(1,-1);
+ \node[below left] at (0,0) {$O$};
+ \node[left] at (0,1) {$1$};
+ \node[left] at (0,-1) {$-1$};
+ \node[below left] at (1,0) {$1$};
+ \node[above right] at (-2,4.2) {$f(x)$};
+ \node[below right] at (2,-.3) {$f(x)$};
+ \end{tikzpicture}\vspace{-1mm}\end{center}
+ \fourchoices{$1$.}{$0$.}{$-1$.}{$2$.}
+\item \tdm{TDM31} Cho hàm số $y=f(x)$ có
+ $\displaystyle\lim_{x\to1^+}f(x)=+\infty$ và
+ $\displaystyle\lim_{x\to1^-}f(x)=+\infty$. Đáp án đúng là:
+ \twochoices
+ {$\displaystyle\lim_{x\to1}f(x)=+\infty$.}
+ {Hàm số $f(x)$ xác định tại $x=1$.}
+ {Hàm số $f(x)$ không xác định tại $x=1$.}
+ {$\displaystyle\lim_{x\to1}f(x)$ không tồn tại.}
+\item \tdm{TDM31} Cho hàm số $y=f(x)$ liên tục và xác định trên đoạn $[1;3]$ và $y=f(x)$ không liên tục tại $x=1$.
+ Đáp án đúng là:
+ \twochoices
+ {$\displaystyle\lim_{x\to3^-}f(x)=f(3)$.}
+ {$\displaystyle\lim_{x\to1^-}f(x)=f(1)$.}
+ {$\displaystyle\lim_{x\to1^+}f(x)=\lim_{x\to1^-}f(x)$.}
+ {Hàm số $f(x)$ không xác định tại $x=1$.}
+\item \tdm{TDM31} Trong các nhận xét dưới đây, hỏi có tất cả bao nhiêu nhận xét \textbf{luôn đúng}?
+ \begin{enumerate}[label=\arabic*),leftmargin=6mm,itemsep=0pt,topsep=1pt]
+ \item Nếu hàm số $f(x)$ liên tục trên $(-\infty;a)$ và liên tục trên $[a;+\infty)$ thì liên tục trên toàn $\mathbb R$.
+ \item Nếu hàm số $f(x)$ liên tục tại $x=x_0$ thì hàm số $f(x)$ xác định tại $x=x_0$.
+ \item Nếu hàm số $f(x)$ không xác định tại $x=x_0$ thì hàm số $f(x)$ gián đoạn tại $x=x_0$.
+ \item Nếu hàm số $f(x)$ không liên tục tại $x=x_0$ thì hàm số $f(x)$ không xác định tại $x=x_0$.
+ \end{enumerate}
+ \fourchoices{$2$.}{$3$.}{$1$.}{$4$.}
+\item \tdm{TDM31} Cho phương trình $x-m\cos x=0$. Nhận xét \textbf{luôn đúng} là:
+ \onechoices
+ {Phương trình có ít nhất một nghiệm trong khoảng $(0;1)$.}
+ {Phương trình có thể vô nghiệm.}
+ {Phương trình luôn vô nghiệm với mọi $m$.}
+ {Phương trình luôn có ít nhất một nghiệm trong khoảng $\left(-\dfrac{\pi}{2};\dfrac{\pi}{2}\right)$.}
+\item \tdm{TDM41} Cho phương trình $a\cos x-b\cos2x+c\cos3x=0$.
+ Nhận xét \textbf{luôn đúng} là:
+ \onechoices
+ {Phương trình luôn vô nghiệm.}
+ {Phương trình luôn có ít nhất một nghiệm trong khoảng $\left(\dfrac{\pi}{2};\dfrac{3\pi}{2}\right)$.}
+ {Phương trình luôn có ít nhất một nghiệm trong khoảng $(0;\pi)$.}
+ {Phương trình luôn có ít nhất một nghiệm trong khoảng $\left(-\dfrac{\pi}{2};\dfrac{\pi}{2}\right)$.}
+\item \tdm{TDM42} Cho hàm số $y=f(x)$ liên tục trên $\mathbb R$ và có
+ $2f(1)+f(2)+3f(4)=0$. Cho các nhận xét bên dưới. Hỏi có tất cả bao nhiêu nhận xét \textbf{luôn đúng}?
+ \begin{enumerate}[label=\arabic*),leftmargin=6mm,itemsep=0pt,topsep=1pt]
+ \item Phương trình $f(x)=0$ có thể vô nghiệm.
+ \item Phương trình luôn có ít nhất một nghiệm trong khoảng $(1;2)$.
+ \item Phương trình luôn có ít nhất một nghiệm trong đoạn $[2;4]$.
+ \item Phương trình luôn có ít nhất một nghiệm trong đoạn $[1;4]$.
+ \end{enumerate}
+ \fourchoices{$4$.}{$3$.}{$2$.}{$1$.}
+\end{questions}
+\vspace{2mm}
+\begin{center}\textbf{---------- HẾT ----------}\end{center}
+\end{document}
