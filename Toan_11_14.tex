@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=16mm,bottom=17mm,left=16mm,right=16mm,headheight=0pt,headsep=0mm,footskip=10mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{mathptmx}
+\else
+  \usepackage{mathptmx}
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Latin Modern Roman}}}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor,tikz,enumitem,multicol,fancyhdr,lastpage}
+\usepackage[most]{tcolorbox}
+\definecolor{questionpurple}{RGB}{137,38,143}
+\definecolor{answerblue}{RGB}{35,45,140}
+\definecolor{lightblue}{RGB}{238,245,255}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\columnsep}{8mm}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Chuyên đề V -- Toán 11}
+\fancyfoot[R]{\small Trang \thepage/\pageref{LastPage} -- Bài 14}
+\renewcommand{\footrulewidth}{.4pt}
+\setlist[itemize]{leftmargin=6mm,label=\textcolor{answerblue}{\textbullet},itemsep=0pt,topsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=7mm,label=\textcolor{answerblue}{\bfseries\arabic*.},itemsep=0pt,topsep=1pt,parsep=0pt}
+\newtcolorbox{theorybox}{colback=lightblue,colframe=answerblue!60,boxrule=.5pt,
+  arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm,before skip=2pt,after skip=2pt}
+\newcommand{\sectitle}[2]{\par\vspace{2pt}\noindent{\large\bfseries\textcolor{questionpurple}{#1.\ #2}}\par}
+\newcommand{\subsectitle}[2]{\par\vspace{1pt}\noindent{\bfseries\textcolor{questionpurple}{#1.\ #2}}\par}
+\newcommand{\exampletitle}[2]{\par\noindent{\bfseries\textcolor{answerblue}{Ví dụ #1.}}\ \textbf{[#2]}\enspace}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\raggedbottom
+\begin{document}
+\noindent
+\begin{minipage}[t]{.35\linewidth}
+  \centering{\bfseries CHUYÊN ĐỀ V -- TOÁN -- 11\par}
+  \vspace{2pt}\rule{.73\linewidth}{.4pt}\par\vspace{3pt}
+  CHỦ ĐỀ 05\par\vspace{3pt}{\itshape TÀI LIỆU HỌC TẬP -- BÀI 14\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.62\linewidth}
+  \centering{\bfseries MŨ VÀ LŨY THỪA\par}
+  \vspace{4pt}{\small\bfseries VẤN ĐỀ TDM11X51\par CƠ BẢN VỀ LŨY THỪA\par}
+\end{minipage}
+\vspace{3mm}
+\noindent\textbf{Họ và tên:}\dotfill\hfill\textbf{Lớp:}\enspace\dotfill
+\vspace{1mm}
+\begin{theorybox}
+\textbf{Kiến thức trọng tâm:} Lũy thừa với số mũ nguyên, số mũ hữu tỉ, số mũ thực; căn bậc $n$; tính chất và điều kiện xác định; bài toán so sánh, rút gọn, phương trình và bất phương trình lũy thừa.
+\end{theorybox}
+\sectitle{1}{Lũy thừa với số mũ nguyên}
+Cho $n$ là một số nguyên dương, $a$ là số thực. Khi đó
+\[
+a^n=\underbrace{a\cdot a\cdots a}_{n\text{ thừa số}};\qquad
+a^0=1,\quad a^{-n}=\frac1{a^n}\quad(a\ne0).
+\]
+Trong $a^m$, $a$ là \textbf{cơ số}, $m$ là \textbf{số mũ}. Các biểu thức $0^0$ và $0^{-n}$ $(n\in\mathbb N^*)$ không có nghĩa.
+\begin{theorybox}
+\textbf{Tính chất} (khi các biểu thức có nghĩa):
+\[
+a^ma^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n},\qquad
+(ab)^n=a^nb^n,\qquad \left(\frac ab\right)^n=\frac{a^n}{b^n},
+\]
+\[
+(a^m)^n=a^{mn},\qquad
+\left(\frac ab\right)^{-n}=\left(\frac ba\right)^n,\qquad
+a^{m^n}=a^{(m^n)}.
+\]
+$a^2$ đọc là a bình phương, $a^3$ đọc là a lập phương.
+\end{theorybox}
+\exampletitle{01}{TDM21} Hãy tính:
+\begin{enumerate}
+\item $P=\left(\dfrac12\right)^{-3}\cdot(0{,}5)^4$.
+\item $Q=3^{2^3}-(3^2)^3$.
+\item $T=2^{49}-\sqrt{2^{98}}$.
+\end{enumerate}
+\sectitle{2}{Lũy thừa với số mũ hữu tỉ}
+\subsectitle{2.1}{Căn bậc $n$}
+Cho số thực $a$ và $n\in\mathbb N$, $n\ge2$. Số $b$ là \textbf{căn bậc $n$} của $a$ nếu $b^n=a$.
+\begin{itemize}
+\item Với $n$ lẻ và $a\in\mathbb R$: tồn tại đúng một căn bậc $n$ của $a$, kí hiệu $\sqrt[n]{a}$.
+\item Với $n$ chẵn: nếu $a<0$ thì không có căn bậc $n$; nếu $a=0$ thì có một căn là $0$; nếu $a>0$ thì có hai căn đối nhau là $\sqrt[n]{a}$ và $-\sqrt[n]{a}$.
+\end{itemize}
+\begin{theorybox}
+\textbf{Tính chất} (với $n,k\in\mathbb N^*$, $m\in\mathbb Z$; các biểu thức có nghĩa):
+\[
+\sqrt[n]{a}\sqrt[n]{b}=\sqrt[n]{ab},\qquad
+\frac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\frac ab},\qquad
+\left(\sqrt[n]{a}\right)^m=\sqrt[n]{a^m},\qquad
+\sqrt[n]{\sqrt[k]{a}}=\sqrt[nk]{a},
+\]
+\[
+\sqrt[n]{a^n}=\begin{cases}a,&n\text{ lẻ},\\ |a|,&n\text{ chẵn}.\end{cases}
+\]
+\end{theorybox}
+\exampletitle{01}{TDM21} Các ví dụ về căn bậc $n$:
+\begin{enumerate}
+\item Căn bậc ba của $-8$ là $-2$ vì $(-2)^3=-8$.
+\item Căn bậc bốn của $16$ là $2$ và $-2$ vì $(\pm2)^4=16$.
+\end{enumerate}
+\exampletitle{02}{TDM21} Hãy tính:
+\begin{enumerate}
+\item $P=\sqrt[5]{-9}\cdot\sqrt[5]{27}$.
+\item $Q=\sqrt[3]{2\sqrt2}$.
+\item $T=\dfrac{\sqrt[6]{2^{10}}}{\sqrt[6]{2^4}}$.
+\item $S=\sqrt[3]{\sqrt{2^6}}$.
+\end{enumerate}
+\subsectitle{2.2}{Lũy thừa với số mũ hữu tỉ}
+Cho $a>0$, số hữu tỉ $r=\dfrac mn$ với $m\in\mathbb Z$, $n\in\mathbb N$, $n\ge2$. Ta định nghĩa
+\[
+a^r=a^{m/n}=\sqrt[n]{a^m},\qquad
+a^{1/n}=\sqrt[n]{a}\quad (a>0,\ n\ge2).
+\]
+\textbf{Lưu ý:} Khi áp dụng định nghĩa trên, phải bảo đảm cơ số dương. Chẳng hạn chuỗi biến đổi
+\[
+-1=\sqrt[3]{-1}=(-1)^{1/3}=(-1)^{2/6}
+=\sqrt[6]{(-1)^2}=\sqrt[6]{1}=1
+\]
+là \textbf{sai} (không thể áp dụng quy tắc lũy thừa hữu tỉ với cơ số âm như trên).
+\exampletitle{01}{TDM21} Hãy tính:
+\begin{enumerate}
+\item $P=\left(\dfrac1{27}\right)^{1/3}$.
+\item $P=8^{-2/3}$.
+\end{enumerate}
+\sectitle{3}{Lũy thừa với số mũ thực}
+Cho $a>0$, $\beta$ vô tỉ và dãy hữu tỉ $(r_n)$ thỏa mãn $\lim_{n\to+\infty}r_n=\beta$. Ta định nghĩa
+\[
+a^\beta=\lim_{n\to+\infty}a^{r_n}.
+\]
+Lũy thừa với số mũ thực có đầy đủ các tính chất tương ứng với lũy thừa có số mũ nguyên.
+\begin{theorybox}
+\textbf{Ghi nhớ:}
+$1^\beta=1$ với mọi $\beta\in\mathbb R$;
+nếu $a>1$ thì $a^\alpha>a^\beta\Leftrightarrow\alpha>\beta$;
+nếu $0<a<1$ thì $a^\alpha>a^\beta\Leftrightarrow\alpha<\beta$.
+\textbf{Điều kiện cơ số} cho $a^\beta$: nếu $\beta\in\mathbb N^*$, $a\in\mathbb R$; nếu $\beta=0$ hoặc $\beta$ là số nguyên âm, $a\ne0$; nếu $\beta\notin\mathbb Z$, lấy $a>0$.
+\end{theorybox}
+\exampletitle{01}{TDM32} Hãy so sánh:
+\begin{enumerate}
+\item $2^{\sqrt3+\sqrt[3]7}$ và $2^4$.
+\item $(0{,}3)^{\sqrt5+\sqrt[3]{11}}$ và $(0{,}3)^{\sqrt[3]{63}}$.
+\end{enumerate}
+\exampletitle{02}{TDM31} Hãy tính hoặc rút gọn:
+\begin{enumerate}
+\item $P=(\sqrt5+2)^{2023}(\sqrt5-2)^{2024}$.
+\item $Q=\sqrt[3]{a\sqrt a}\cdot\sqrt[5]{a^3\sqrt[4]{a^3}}$.
+\item $M=\dfrac{a^{1/2}-a^{5/2}}{a^{1/2}-a^{3/2}}-\dfrac{a^{1/3}-a^{7/3}}{a^{1/3}+a^{4/3}}$.
+\item Tính $N=4^x+4^{-x}$ nếu biết $m=2^x+2^{-x}$, $m\ge2$.
+\end{enumerate}
+\sectitle{4}{Một số ví dụ khá nâng cao về lũy thừa}
+\exampletitle{01}{TDM32} Tìm tất cả các số thực $x$ thỏa mãn:
+\begin{enumerate}
+\item $(x^2-3x+2)^{x^2-1}=1$.
+\item $(x^2-5x+5)^{x^2-16}=1$.
+\end{enumerate}
+\exampletitle{02}{TDM42} Cho hàm số $f(x)=\dfrac{a^x}{a^x+\sqrt a}$, với $a>0$, $a\ne1$. Chứng minh rằng:
+\begin{enumerate}
+\item $f(\alpha)+f(\beta)=1\ \Longleftrightarrow\ \alpha+\beta=1$.
+\item Nếu $a>1$ thì $f(\alpha)+f(\beta)\ge1\ \Longleftrightarrow\ \alpha+\beta\ge1$.
+\end{enumerate}
+\exampletitle{03}{TDM42} Cho hàm số $f(x)=\dfrac{4^x}{4^x+2}$. Hãy:
+\begin{enumerate}
+\item Giải phương trình $f(x)+f(3-4x)=1$.
+\item Giải bất phương trình $f\!\left(f(x^2-x)\right)+f\!\left(f(3-2x)\right)\ge1$.
+\end{enumerate}
+\exampletitle{04}{TDM42} Cho hàm số $f(x)=\dfrac{9^x}{9^x+3}$. Hãy tính các tổng:
+\begin{enumerate}
+\item $S_1=f\!\left(\dfrac1{2023}\right)+f\!\left(\dfrac2{2023}\right)+\cdots+f\!\left(\dfrac{2023}{2023}\right)$.
+% Giu nguyen cac mau so nhu anh goc (2024, 2023, 2024), du khong dong nhat.
+\item $S_2=f\!\left(\dfrac1{2024}\right)+f\!\left(\dfrac2{2023}\right)+\cdots+f\!\left(\dfrac{2023}{2024}\right)$.
+\end{enumerate}
+\end{document}
