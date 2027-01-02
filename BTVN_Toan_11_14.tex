@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=15mm,bottom=16mm,left=15mm,right=15mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor,tikz,tabularx,array,enumitem,fancyhdr,lastpage,needspace}
+% Phong cach bai tap theo BTVN_Toan_11_13.tex / BTVN_B8.tex
+% (Khong tim thay tep BTVN_Toan_11_08.tex trong thu muc va nhanh main.)
+% Noi dung duoc chep tu De TDM11X51 - Co ban ve luy thua (46 cau).
+\definecolor{questionpurple}{RGB}{137,38,143}
+\definecolor{answerblue}{RGB}{35,45,140}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Toán 11 -- Cơ bản về lũy thừa}
+\fancyfoot[R]{\small Trang \thepage/\pageref{LastPage} -- BTVN 14}
+\renewcommand{\footrulewidth}{.4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textcolor{questionpurple}{\bfseries Câu \arabic*.},
+leftmargin=0pt,itemindent=15mm,labelwidth=14mm,labelsep=1mm,align=left,
+itemsep=0pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\newcommand{\answerlabel}[1]{\tikz[baseline=(choice.base)]\node[draw=black!65,text=answerblue,circle,inner sep=0pt,minimum size=4.7mm,line width=.4pt,font=\small] (choice) {#1};}
+\newcommand{\fourchoices}[4]{\par\begingroup\small
+\setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+\answerlabel{A}~#1 & \answerlabel{B}~#2 & \answerlabel{C}~#3 & \answerlabel{D}~#4
+\end{tabularx}\endgroup}
+\newcommand{\twochoices}[4]{\par\begingroup\small
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\answerlabel{A}~#1 & \answerlabel{B}~#2 \\
+\answerlabel{C}~#3 & \answerlabel{D}~#4
+\end{tabularx}\endgroup}
+\newcommand{\tdm}[1]{{\small\textcolor{answerblue}{[#1]}}}
+\begin{document}
+\noindent
+\begin{minipage}[t]{.35\textwidth}
+\centering{\bfseries CHUYÊN ĐỀ V -- TOÁN -- 11\par}
+\vspace{1pt}\rule{.72\linewidth}{.4pt}\par\vspace{2pt}
+CHỦ ĐỀ 05\par\vspace{2pt}
+{\itshape BÀI TẬP VỀ NHÀ -- BÀI 14\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.62\textwidth}
+\centering{\bfseries LŨY THỪA -- HÀM SỐ MŨ\par}
+\vspace{3pt}{\small\bfseries ĐỀ TDM11X51: CƠ BẢN VỀ LŨY THỪA\par
+46 CÂU TRẮC NGHIỆM -- 90 PHÚT\par}
+\end{minipage}
+\par\vspace{2.5mm}
+\noindent\textbf{Họ và tên:}\dotfill\hfill\textbf{Lớp:}\enspace\dotfill
+\par\vspace{1.5mm}
+\noindent{\bfseries\textcolor{questionpurple}{PHẦN A. CÁC BÀI TẬP NỀN TẢNG VÀ VẬN DỤNG TRỌNG ĐIỂM (34 CÂU)}}\par
+\begin{questions}
+\item \tdm{TDM21} Hỏi đáp án nào dưới đây là \textbf{sai}?
+\fourchoices{$(-1)^5=(-1)^{\frac{10}{2}}$.}{$\sqrt[3]{-1}=-(1)^{\frac13}$.}{$1^{\frac13}=1^{\frac26}$.}{$\sqrt4=2$.}
+\item \tdm{TDM21} Hỏi đáp án nào dưới đây là \textbf{sai}?
+\fourchoices{$\sqrt[3]{-8}=-(8)^{\frac13}$.}{$\sqrt[3]{-8}=(-8)^{\frac13}$.}{$8^{\frac13}=8^{\frac26}$.}{$-(8)^{\frac{0{,}1}{0{,}3}}=-2$.}
+\item \tdm{TDM21} Giá trị của biểu thức $T=3^{3^3}$ bằng
+\fourchoices{$3^{27}$.}{$27^3$.}{$27$.}{$3^9$.}
+\item \tdm{TDM21} Giá trị của biểu thức $T=(3^3)^3$ bằng
+\fourchoices{$3^9$.}{$9^3$.}{$81$.}{$3^{27}$.}
+\item \tdm{TDM21} Cho hai số thực $x$ và $y$. Để $3^x>3^y$ thì
+\fourchoices{$x<y$.}{$x=y$.}{$x\le y$.}{$x>y$.}
+\item \tdm{TDM21} Cho hai số thực $x$ và $y$. Để $(0{,}2)^x>(0{,}2)^y$ thì
+\fourchoices{$x<y$.}{$x=y$.}{$x\le y$.}{$x>y$.}
+\item \tdm{TDM21} Giá trị $3^{2^4}$ bằng:
+\fourchoices{$3^8$.}{$9^4$.}{$2^{18}$.}{$3^{16}$.}
+\item \tdm{TDM21} Giá trị $2^{2^{2^2}}$ bằng:
+\fourchoices{$2^8$.}{$2^{16}$.}{$2^{32}$.}{$2^4$.}
+\item \tdm{TDM21} Biết rằng $3^{x+1}>4\cdot4^x$. Nhận xét \textbf{đúng} về các giá trị thực của $x$ là:
+\fourchoices{$x<-1$.}{$x<0$.}{$x>-1$.}{$x>0$.}
+\item \tdm{TDM21} Giá trị của biểu thức $T=2^{45}-(\sqrt2)^{90}$ tương ứng bằng:
+\fourchoices{$\dfrac{107}{10}$.}{$1$.}{$0$.}{$-2^{45}$.}
+\item \tdm{TDM21} Giá trị của biểu thức $T=3^{35}-(\sqrt3)^{70}$ tương ứng bằng:
+\fourchoices{$16100$.}{$0$.}{$-16100$.}{$1$.}
+\item \tdm{TDM21} Giá trị $(2)^{46}-(\sqrt2)^{92}$ bằng:
+\fourchoices{$0$.}{$\dfrac{114}{5}$.}{$-1$.}{$-1024$.}
+\item \tdm{TDM21} Giá trị $(\sqrt3)^{66}-3^{33}$ bằng:
+\fourchoices{$-1690$.}{$1$.}{$-3^{33}$.}{$0$.}
+\item \tdm{TDM21} Cho số thực dương $a$, rút gọn $P=a^{1/2}\cdot\sqrt{a^3}\cdot\sqrt[3]{a^2}$ được:
+\fourchoices{$P=a^{8/3}$.}{$P=a^{7/3}$.}{$P=a^{10/3}$.}{$\sqrt[6]{a^{13}}$.}
+\item \tdm{TDM21} Cho số thực dương $a$, rút gọn $P=\sqrt{a\sqrt{a\sqrt a}}$ được:
+\fourchoices{$P=a^3$.}{$P=a^{7/8}$.}{$P=a^{7/4}$.}{$\sqrt[8]{a^{11}}$.}
+\item \tdm{TDM21} Rút gọn biểu thức
+$\displaystyle\frac{a^{1/3}-a^{7/3}}{a^{1/3}-a^{4/3}}-\frac{a^{1/4}-a^{9/4}}{a^{1/4}+a^{5/4}}$,
+với $a>0$, $a\ne1$, cho kết quả:
+\fourchoices{$2$.}{$a$.}{$2a$.}{$1+a$.}
+\item \tdm{TDM21} Rút gọn biểu thức
+$\displaystyle\sqrt{a^{1/3}\sqrt[3]{a\sqrt{a^{1/2}\sqrt[3]{a^2}}}}$,
+với $a>0$, cho kết quả:
+\fourchoices{$a^{31/36}$.}{$a^{31/72}$.}{$a^{31/48}$.}{$a^{19/32}$.}
+\item \tdm{TDM21} Rút gọn biểu thức
+$\displaystyle\frac{ab^{1/3}+a^{1/3}b^{5/3}}{\sqrt[3]{a^2}+\sqrt[3]{b^4}}$,
+với $a,b>0$, cho kết quả:
+\fourchoices{$ab$.}{$\sqrt{ab}$.}{$ab$.}{$\sqrt[3]{ab}$.}
+\Needspace{6\baselineskip}
+\item \tdm{TDM31} Cho $a>0$, rút gọn biểu thức
+$\displaystyle P=\underbrace{\sqrt{a\sqrt{a\sqrt{\cdots\sqrt a}}}}_{n\ \text{dấu căn}}$ được:
+\fourchoices{$P=a^{1+1/2^n}$.}{$P=a^{1-1/2^n}$.}{$P=a^{3/2^n-1}$.}{$P=a^{3/2^n}$.}
+\item \tdm{TDM31} Cho $a>0$, rút gọn biểu thức
+$\displaystyle P=\underbrace{\sqrt[3]{a\sqrt[3]{a\sqrt[3]{\cdots\sqrt[3] a}}}}_{n\ \text{dấu căn}}$ được:
+\fourchoices{$P=a^{\frac12(1-(1/3)^n)}$.}{$P=a^{1-(1/3)^n}$.}{$P=a^{2/3^n+1}$.}{$P=a^{2/3^n}$.}
+\item \tdm{TDM21} Cho hai số thực dương $a,b$, rút gọn
+$\displaystyle P=(a^2-b^{2/3}):(a+\sqrt[3]b)+\sqrt[3]b$ được:
+\fourchoices{$P=2a-1$.}{$P=a-\sqrt[3]b$.}{$P=a$.}{$P=a+2\sqrt[3]b$.}
+\item \tdm{TDM21} Tính giá trị biểu thức $(2+\sqrt3)^{2021}(2-\sqrt3)^{2022}$.
+\fourchoices{$2+\sqrt3$.}{$1$.}{$2-\sqrt3$.}{$-\sqrt3$.}
+\item \tdm{TDM21} Tính giá trị biểu thức $(5+2\sqrt6)^{1011}(\sqrt3-\sqrt2)^{2023}$.
+\fourchoices{$\sqrt3-\sqrt2$.}{$\sqrt3+\sqrt2$.}{$0$.}{$1$.}
+\item \tdm{TDM31} Cho $4^x+4^{-x}=m$. Tính theo $m$ giá trị $T=16^x+16^{-x}$.
+\fourchoices{$m^2-2$.}{$m^2$.}{$m^2-1$.}{$\dfrac{m^2-1}{2}$.}
+\item \tdm{TDM31} Biết rằng
+$\displaystyle\sqrt{5+4\sqrt{7-2\sqrt{6-\sqrt{32}}}}=\sqrt a+\sqrt b$,
+với $a,b$ là số nguyên dương và $a<b$. Tính $T=a^2+b$.
+\fourchoices{$6$.}{$12$.}{$9$.}{$10$.}
+\item \tdm{TDM41} Xét $f(x)=2^{\sqrt{1+\frac1{x^2}+\frac1{(x-1)^2}}}$.
+Biết $f(2)f(3)\cdots f(2022)=2^{m/n}$, với $\frac mn$ tối giản và $n$ nguyên dương. Ba chữ số tận cùng của $m$ là:
+\fourchoices{$483$.}{$484$.}{$488$.}{$487$.}
+\item \tdm{TDM42} Số nguyên $120000$ có tất cả bao nhiêu ước nguyên dương?
+\fourchoices{$105$.}{$70$.}{$60$.}{$80$.}
+\item \tdm{TDM42} Cho số hữu tỉ $r=\dfrac{9000}{2^m3^n}$, với $m,n$ là những số tự nhiên. Hỏi có bao nhiêu bộ $(m;n)$ để $r$ nguyên?
+\fourchoices{$9$.}{$16$.}{$6$.}{$12$.}
+\item \tdm{TDM42} Biết $(1+\sqrt3)^{12}=a+b\sqrt3$, với $a,b$ nguyên dương. Hai chữ số tận cùng của $a$ là:
+\fourchoices{$32$.}{$64$.}{$24$.}{$48$.}
+\item \tdm{TDM32} Có tất cả bao nhiêu số thực $x$ thỏa mãn $(x^2-5)^{x^2-2}=1$?
+\fourchoices{$6$.}{$2$.}{$4$.}{$3$.}
+\item \tdm{TDM32} Xét $f(x)=\dfrac{x}{2022^x+1}$. Tính $f(1)-f(-1)$.
+\fourchoices{$2$.}{$0$.}{$1$.}{$\dfrac2{2023}$.}
+\item \tdm{TDM42} Cho $f(x)=\dfrac{4^x}{4^x+2}$. Tổng
+$\displaystyle S=f\!\left(\frac1{2019}\right)+f\!\left(\frac2{2019}\right)+\cdots+f\!\left(\frac{2019}{2019}\right)$ bằng:
+\fourchoices{$1009$.}{$\dfrac{2029}{2}$.}{$\dfrac{3031}{3}$.}{$\dfrac{3029}{3}$.}
+\item \tdm{TDM42} Cho $f(x)=\dfrac{4^x}{4^x+2}$. Xác định tập nghiệm của phương trình
+$f(x)+f(x^2-4x+3)=1$.
+\fourchoices{$\{1;3\}$.}{$\{3;4\}$.}{$\{1;2\}$.}{$\varnothing$.}
+\item \tdm{TDM42} Cho $f(x)=\dfrac{9^x}{9^x+3}$. Xác định tập nghiệm của phương trình
+$f(f(x))+f(f(3-2x))=1$.
+\fourchoices{$\{2\}$.}{$\{1\}$.}{$\{3\}$.}{$\{2;3\}$.}
+\end{questions}
+{\bfseries\textcolor{questionpurple}{PHẦN B. CÁC BÀI TẬP VẬN DỤNG LÀM THÊM (12 CÂU)}}
+\begin{questions}
+\setcounter{questionsi}{34}
+\item \tdm{TDM31} Biểu thức $T=8(3+2\sqrt2)^{2021}(17-12\sqrt2)^{1011}$ nằm trong khoảng nào?
+\fourchoices{$(4;+\infty)$.}{$(1;\frac32)$.}{$(0;1)$.}{$(2;4)$.}
+\item \tdm{TDM31} Biết $T=(1+\sqrt2)^{4001}(3-2\sqrt2)^{2000}=a+b\sqrt2$, với $a,b$ nguyên dương. Tính $a+b$.
+\fourchoices{$2$.}{$3$.}{$1$.}{$4$.}
+\Needspace{4\baselineskip}
+\item \tdm{TDM31} Cho $a^x+a^{-x}=m$, với $a>0$, $a\ne1$. Tính theo $m$ giá trị $T=a^{3x}+a^{-3x}$.
+\fourchoices{$m^3$.}{$m^2-2$.}{$m^3-3m$.}{$m^3-6$.}
+\item \tdm{TDM31} Cho hệ thức $4^x+4^{-x}=a$. Tính theo $a$ giá trị $T=2^x+2^{-x}$.
+\fourchoices{$a^2-2$.}{$4+a$.}{$\sqrt{2a+4}$.}{$\sqrt{a+2}$.}
+\Needspace{5\baselineskip}
+\item \tdm{TDM42} Cho số nguyên dương $x=2^a+2^b$, với $a,b\in\mathbb N$, $a+b=20$. Hỏi có bao nhiêu giá trị nguyên dương $x$?
+\fourchoices{$22$.}{$21$.}{$10$.}{$11$.}
+\item \tdm{TDM31} Cho $x=3^a+3^b+3^c$ là số nguyên dương, với $a,b,c\in\mathbb N$, $a+b+c=8$. Có bao nhiêu giá trị nguyên dương $x$?
+\fourchoices{$12$.}{$10$.}{$11$.}{$13$.}
+\item \tdm{TDM42} Biết $(1+\sqrt2)^{14}=a+b\sqrt2$, với $a,b$ nguyên dương. Hai chữ số tận cùng của $b$ là:
+\fourchoices{$44$.}{$12$.}{$82$.}{$16$.}
+\item \tdm{TDM42} Có bao nhiêu số thực $x$ thỏa mãn $(x^2+5x+5)^{x^2-1}=1$?
+\fourchoices{$5$.}{$3$.}{$2$.}{$4$.}
+\item \tdm{TDM42} Có bao nhiêu số thực $x$ thỏa mãn $(x^2-5x+5)^{x^3-x}=1$?
+\fourchoices{$4$.}{$6$.}{$5$.}{$7$.}
+\item \tdm{TDM42} Cho $f(x)=\dfrac{x^2}{2022^x+1}$. Biết $f(\alpha^2)+f(-\alpha^2)=16$. Giá trị $\alpha^2$ thuộc khoảng nào?
+\fourchoices{$(1;3)$.}{$(5;7)$.}{$(7;9)$.}{$(3;5)$.}
+\item \tdm{TDM42} Cho $f(x)=\dfrac{9^x}{9^x+3}$. Tổng
+$\displaystyle S=f\!\left(\frac1{2022}\right)+f\!\left(\frac2{2022}\right)+\cdots+f\!\left(\frac{2022}{2022}\right)$ bằng:
+\fourchoices{$1011$.}{$\dfrac{4043}{4}$.}{$\dfrac{4045}{4}$.}{$\dfrac{6551}{5}$.}
+\item \tdm{TDM42} Cho $f(x)=\dfrac{4^x}{4^x+2}$. Xác định tập nghiệm của bất phương trình $f(x)+f(x^2-5x+4)\le1$.
+\twochoices{$(0;1)$.}{$[3;4]$.}{$(-\infty;1]\cup[4;+\infty)$.}{$[1;3]$.}
+\end{questions}
+\begin{center}\textbf{\textcolor{answerblue}{---------- HẾT ----------}}\end{center}
+\end{document}
